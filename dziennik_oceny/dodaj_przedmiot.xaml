@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="dziennik_oceny.dodaj_przedmiot"
+             Title="Dodaj przedmiot"
+             BackgroundColor="#0B1120">
+    <!-- Formularz pozwala dodać przedmiot do listy używanej przy wpisywaniu ocen. -->
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <Label Text="Dodaj przedmiot" FontSize="25" FontAttributes="Bold" TextColor="#F9FAFB" />
+            <Label Text="Nazwa przedmiotu" FontAttributes="Bold" TextColor="#E5E7EB" />
+            <Entry x:Name="EntrySubject" Placeholder="Np. Biologia" TextColor="#F9FAFB" PlaceholderColor="#9CA3AF" BackgroundColor="#1F2937" />
+            <Button Text="Zapisz przedmiot" Clicked="OnSaveSubjectClicked" BackgroundColor="#2563EB" TextColor="#FFFFFF" FontAttributes="Bold" />
+            <Label Text="Dostępne przedmioty" FontSize="18" FontAttributes="Bold" TextColor="#F9FAFB" Margin="0,8,0,0" />
+            <CollectionView x:Name="CvSubjects" HeightRequest="300" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="0,4" Padding="12" BackgroundColor="#1F2937" Stroke="#374151" StrokeShape="RoundRectangle 10">
+                            <Label Text="{Binding .}" TextColor="#F9FAFB" FontSize="16" />
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

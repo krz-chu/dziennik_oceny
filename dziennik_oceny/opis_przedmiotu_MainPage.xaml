@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="dziennik_oceny.opis_przedmiotu_MainPage"
+             Title="Przedmiot"
+             BackgroundColor="#0B1120">
+    <!-- Widok szczegółów prezentuje oceny i średnie wybranego przedmiotu. -->
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <Label x:Name="LblSubject" Text="Przedmiot" FontSize="25" FontAttributes="Bold" TextColor="#F9FAFB" />
+
+            <Border BackgroundColor="#1F2937" StrokeThickness="0" StrokeShape="RoundRectangle 14" Padding="16">
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <VerticalStackLayout Grid.Column="0" Spacing="3">
+                        <Label Text="Średnia ważona" FontSize="13" TextColor="#CBD5E1" />
+                        <Label x:Name="LblWeightedAverage" Text="0.00" FontSize="23" FontAttributes="Bold" TextColor="#93C5FD" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" Spacing="3">
+                        <Label Text="Średnia bez wagi" FontSize="13" TextColor="#CBD5E1" />
+                        <Label x:Name="LblAverage" Text="0.00" FontSize="23" FontAttributes="Bold" TextColor="#93C5FD" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <Label Text="Szczegóły ocen" FontSize="19" FontAttributes="Bold" TextColor="#F9FAFB" />
+            <CollectionView x:Name="CvSubjectGrades" SelectionMode="None">
+                <CollectionView.EmptyView>
+                    <Label Text="Brak ocen z tego przedmiotu." TextColor="#CBD5E1" Margin="0,8" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="0,4" Padding="14" BackgroundColor="#1F2937" Stroke="#374151" StrokeShape="RoundRectangle 12">
+                            <VerticalStackLayout Spacing="5">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Text="{Binding Title}" FontSize="16" FontAttributes="Bold" TextColor="#93C5FD" />
+                                    <Label Grid.Column="1" Text="{Binding ValueFormatted}" FontSize="16" FontAttributes="Bold" TextColor="#F9FAFB" HorizontalTextAlignment="End" />
+                                </Grid>
+                                <Label Text="{Binding WeightFormatted}" FontSize="13" TextColor="#CBD5E1" />
+                                <Label Text="{Binding Description}" FontSize="14" TextColor="#E5E7EB" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

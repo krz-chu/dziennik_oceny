@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="dziennik_oceny.MainPage"
+             Title="Dziennik Ocen"
+             BackgroundColor="#0B1120">
+
+    <!-- Pulpit pokazuje średnie, przedmioty i prowadzi do dodawania oraz historii ocen. -->
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <Label Text="Mój Dziennik Ocen" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   TextColor="#F9FAFB"
+                   HorizontalOptions="Center" />
+
+            <Border x:Name="AverageBorder" BackgroundColor="#1F2937" StrokeThickness="0" StrokeShape="RoundRectangle 14" Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Średnie ogólne" FontSize="17" FontAttributes="Bold" TextColor="#F9FAFB" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <VerticalStackLayout Grid.Column="0" Spacing="2">
+                            <Label Text="Ważona" FontSize="13" TextColor="#CBD5E1" />
+                            <Label x:Name="LblWeightedAverage" Text="0.00" FontSize="24" TextColor="#93C5FD" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                            <Label Text="Bez wagi" FontSize="13" TextColor="#CBD5E1" />
+                            <Label x:Name="LblAverage" Text="0.00" FontSize="24" TextColor="#93C5FD" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Oceny według przedmiotu" FontSize="18" FontAttributes="Bold" TextColor="#F9FAFB" Margin="0,8,0,0" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,8,0,0">
+                <Button Grid.Column="0" Text="Dodaj nową ocenę" Clicked="OnAddGradePageClicked" BackgroundColor="#2563EB" TextColor="#FFFFFF" FontAttributes="Bold" />
+                <Button Grid.Column="1" Text="Historia ocen" Clicked="OnHistoryPageClicked" BackgroundColor="#2563EB" TextColor="#FFFFFF" FontAttributes="Bold" />
+            </Grid>
+
+            <CollectionView x:Name="CvSubjects" HeightRequest="220" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="0,4" Padding="12" BackgroundColor="{Binding RowColor}" Stroke="#374151" StrokeShape="RoundRectangle 12">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnSubjectTapped" />
+                            </Border.GestureRecognizers>
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <Label Text="{Binding SummaryText}" FontSize="16" FontAttributes="Bold" TextColor="#F9FAFB" VerticalTextAlignment="Center" />
+                                <Label Grid.Column="1" Text="ZAGROŻENIE!" TextColor="#FCA5A5" FontAttributes="Bold" VerticalTextAlignment="Center" IsVisible="{Binding IsThreatened}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

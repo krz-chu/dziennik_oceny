@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="dziennik_oceny.historia_ocen"
+             Title="Historia ocen"
+             BackgroundColor="#0B1120">
+    <!-- Historia pokazuje pełne informacje o ocenach i pozwala usuwać pojedyncze wpisy. -->
+    <Grid Padding="20" RowDefinitions="Auto,*" RowSpacing="14">
+        <Label Text="Historia ocen" FontSize="25" FontAttributes="Bold" TextColor="#F9FAFB" />
+        <CollectionView x:Name="CvHistory" Grid.Row="1" SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Label Text="Nie ma jeszcze żadnych ocen." TextColor="#CBD5E1" VerticalOptions="Start" Margin="0,12" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Margin="0,5" Padding="16" BackgroundColor="#1F2937" Stroke="#374151" StrokeShape="RoundRectangle 14">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                            <VerticalStackLayout Spacing="7">
+                                <Label Text="{Binding Subject}" FontSize="18" FontAttributes="Bold" TextColor="#93C5FD" />
+                                <Label Text="{Binding HistoryTitle}" FontSize="16" FontAttributes="Bold" TextColor="#F9FAFB" />
+                                <Label Text="{Binding HistoryDetails}" FontSize="14" TextColor="#CBD5E1" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1" Text="Usuń" Clicked="OnDeleteGradeClicked" BackgroundColor="#B91C1C" TextColor="#FFFFFF" VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

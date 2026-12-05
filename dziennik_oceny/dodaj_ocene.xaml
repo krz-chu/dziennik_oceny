@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="dziennik_oceny.dodaj_ocene"
+             Title="Dodaj ocenę"
+             BackgroundColor="#0B1120">
+    <!-- Formularz zapisuje przedmiot, ocenę, wagę, tytuł i opis w dzienniku. -->
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+            <Label Text="Dodaj nową ocenę" FontSize="25" FontAttributes="Bold" TextColor="#F9FAFB" />
+
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                <Label Text="Przedmiot" FontAttributes="Bold" TextColor="#E5E7EB" VerticalTextAlignment="Center" />
+                <Button Grid.Column="1" Text="+ Dodaj przedmiot" Clicked="OnAddSubjectClicked" BackgroundColor="#2563EB" TextColor="#FFFFFF" FontAttributes="Bold" Padding="12,8" />
+            </Grid>
+            <Picker x:Name="PickerSubject" Title="Wybierz przedmiot" TextColor="#F9FAFB" TitleColor="#9CA3AF" BackgroundColor="#1F2937" />
+
+            <Label Text="Tytuł oceny" FontAttributes="Bold" TextColor="#E5E7EB" />
+            <Entry x:Name="EntryTitle" Placeholder="Np. sprawdzian" TextColor="#F9FAFB" PlaceholderColor="#9CA3AF" BackgroundColor="#1F2937" />
+
+            <Label Text="Opis" FontAttributes="Bold" TextColor="#E5E7EB" />
+            <Entry x:Name="EntryDescription" Placeholder="Np. 70%, funkcja kwadratowa, poprawa" TextColor="#F9FAFB" PlaceholderColor="#9CA3AF" BackgroundColor="#1F2937" />
+
+            <Label Text="Ocena" FontAttributes="Bold" TextColor="#E5E7EB" />
+            <Picker x:Name="PickerValue" Title="Wybierz ocenę (z plusami i minusami)" TextColor="#F9FAFB" TitleColor="#9CA3AF" BackgroundColor="#1F2937" />
+
+            <Label Text="Waga" FontAttributes="Bold" TextColor="#E5E7EB" />
+            <Picker x:Name="PickerWeight" Title="Wybierz wagę" TextColor="#F9FAFB" TitleColor="#9CA3AF" BackgroundColor="#1F2937">
+                <Picker.Items>
+                    <x:String>0 (nie liczy się do średniej)</x:String>
+                    <x:String>1</x:String>
+                    <x:String>2</x:String>
+                    <x:String>3</x:String>
+                    <x:String>4</x:String>
+                    <x:String>5</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Button Text="Zapisz ocenę" Clicked="OnSaveGradeClicked" BackgroundColor="#1D4ED8" TextColor="White" FontAttributes="Bold" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
